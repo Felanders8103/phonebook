@@ -2,10 +2,11 @@ package ru.netology;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.TreeMap;
 
 public class PhoneBook {
 
-    private final Map<String, String> contacts = new HashMap<>();
+    private final Map<String, String> contacts = new TreeMap<>();;
     private final Map<String, String> numberToName = new HashMap<>();
 
 
@@ -27,5 +28,8 @@ public class PhoneBook {
     }
 
     public void printAllNames() {
+        for (String name : contacts.keySet()) {
+            System.out.println(name);
+        }
     }
 }
