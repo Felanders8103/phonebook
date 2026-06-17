@@ -1,8 +1,7 @@
 import org.junit.jupiter.api.Test;
 import ru.netology.PhoneBook;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class PhoneBookTest {
     @Test
@@ -32,5 +31,28 @@ public class PhoneBookTest {
         assertEquals("12345", pb.findByName("Alice"));
         assertEquals("67890", pb.findByName("Bob"));
         assertNull(pb.findByName("Charlie"));
+    }
+
+    @Test
+    public void testPrintAllNames() {
+        PhoneBook pb = new PhoneBook();
+        pb.add("Charlie", "11111");
+        pb.add("Alice", "22222");
+        pb.add("Bob", "33333");
+
+        // Перехватываем вывод в консоль
+        java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
+        System.setOut(new java.io.PrintStream(out));
+
+        pb.printAllNames();
+
+        String output = out.toString();
+        assertTrue(output.contains("Alice"));
+        assertTrue(output.contains("Bob"));
+        assertTrue(output.contains("Charlie"));
+        assertTrue(output.indexOf("Alice") < output.indexOf("Bob"));
+        assertTrue(output.indexOf("Bob") < output.indexOf("Charlie"));
+
+        System.setOut(System.out); // возвращаем обратно
     }
 }
